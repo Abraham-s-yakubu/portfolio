@@ -69,6 +69,6 @@ export const projects = [
     alt: 'ScamBuster NG on a phone: the next lesson, WhatsApp, with a start button',
     accent: '#5fd68f',
     code: repo('scambuster-ng'),
-    live: 'https://scambuster-ng.vercel.app',
+    live: 'https://scambuster-ng.yakubu-s-abraham.workers.dev/',
   },
 ]
