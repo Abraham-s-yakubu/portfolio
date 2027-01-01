@@ -15,6 +15,10 @@ The personal site of Abraham S. Yakubu. Drag a network cable into a port to brin
 - The plug click is generated in the browser, and visitors can mute it.
 - `public/og.jpg` is the link preview picture. Its address is set in `index.html`.
 
+## Lab map and skills
+
+Both live in `src/data/profile.js`. When a lab part is finished, set `built: true` on its node and add a `link` to the write-up. Give each skill only the apps or repositories that really use it.
+
 ## Edit it
 
 - Name, contact links, skills and lab plans: [`src/data/profile.js`](src/data/profile.js). Email and LinkedIn buttons appear once filled in.

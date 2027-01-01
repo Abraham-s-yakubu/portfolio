@@ -149,13 +149,40 @@ nav { position: absolute; z-index: 20; inset: 0 0 auto; display: flex; justify-c
 /* About */
 .about { background: var(--paper); padding: 96px var(--gutter); }
 .about-inner { max-width: 1180px; margin: 0 auto; display: grid; gap: 56px; grid-template-columns: minmax(0, 1fr); }
-.about h3 { margin: 40px 0 16px; }
-.bench { list-style: none; display: grid; max-width: 56ch; }
-.bench li { padding: 14px 0; border-top: 1px solid #cdd3ec; }
+.lab h3 { margin: 40px 0 8px; }
+/* Lab map */
+.lab { scroll-margin-top: 16px; }
+.lab > p { margin-bottom: 16px; }
+.map { position: relative; height: 420px; max-width: 520px; background: var(--ink); border-radius: 18px 18px 0 0; }
+.map > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-linecap: round; }
+.map line { vector-effect: non-scaling-stroke; }
+.cable { stroke: #3b478c; stroke-width: 4; }
+.cable.is-vpn { stroke-dasharray: 2 9; }
+.cable.is-on { stroke: var(--cable); }
+.flow { stroke: #fff; stroke-width: 4; stroke-dasharray: 0.1 22; animation: flow-map 0.9s linear infinite; }
+@keyframes flow-map { to { stroke-dashoffset: -22.1; } }
+.node { position: absolute; transform: translate(-50%, -50%); width: 30%; max-width: 116px; min-height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 6px 2px; border-radius: 12px; border: 2px dashed #6874b8; background: #151d4a; color: #dfe4ff; font: 700 0.8125rem/1.2 var(--body); cursor: pointer; }
+.node.is-built { border-style: solid; border-color: var(--link); }
+.node:hover { border-color: #fff; }
+.node[aria-pressed='true'] { background: var(--cable); border-color: var(--cable); border-style: solid; color: var(--ink); }
+.node-info { max-width: 520px; min-height: 190px; padding: 20px; background: #fff; border: 2px solid var(--ink); border-radius: 0 0 18px 18px; }
+.node-info h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; font: 700 1.15rem var(--display); }
+.status { padding: 2px 10px; border-radius: 99px; background: #fff0c2; color: #6b4600; font: 700 0.8125rem var(--body); }
+.status.is-built { background: #d9f7e6; color: #0a5232; }
+.node-info a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; }
+
+/* Skill explorer */
 .skills { display: grid; gap: 28px; align-content: start; }
-.skills dt { font: 700 1.05rem var(--display); margin-bottom: 10px; }
-.skills dd { display: flex; flex-wrap: wrap; gap: 8px; }
-.skills span { padding: 6px 12px; border: 2px solid var(--ink); border-radius: 6px; font-weight: 600; font-size: 0.9375rem; }
+.skills h3 { margin: 0 0 12px; font-size: 1.05rem; }
+.skill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill { min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 8px; background: none; color: var(--ink); font: 600 0.9375rem var(--body); cursor: pointer; }
+.skill:hover { background: #e3e7f8; }
+.skill[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.proof { margin-top: 10px; padding: 16px; border-radius: 12px; background: #fff; border-left: 6px solid var(--cobalt); }
+.proof ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.proof a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 99px; background: var(--paper); font-weight: 700; font-size: 0.9375rem; text-decoration: none; overflow-wrap: anywhere; }
+.proof a:hover { background: #e3e7f8; }
+.proof i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--ink); box-sizing: content-box; flex: none; }
 @media (min-width: 900px) { .about-inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 80px; } }
 
 footer { background: var(--ink); color: #fff; padding: 96px var(--gutter) 80px; display: grid; justify-items: center; text-align: center; gap: 18px; }
@@ -188,5 +215,5 @@ footer .actions { justify-content: center; margin-top: 10px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .pulse { display: none; }
+  .pulse, .flow { display: none; }
 }

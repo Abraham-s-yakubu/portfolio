@@ -5,9 +5,11 @@ import HashToy from './components/toys/HashToy.jsx'
 import PermissionToy from './components/toys/PermissionToy.jsx'
 import SubnetToy from './components/toys/SubnetToy.jsx'
 import ScamToy from './components/toys/ScamToy.jsx'
+import LabMap from './components/LabMap.jsx'
+import SkillExplorer from './components/SkillExplorer.jsx'
 import { projects } from './data/projects.js'
 import { indexOfHash } from './lib/route.js'
-import { profile, skills, nextUp } from './data/profile.js'
+import { profile } from './data/profile.js'
 
 const toys = { breachcheck: HashToy, loancheck: PermissionToy, netlab: SubnetToy, scambuster: ScamToy }
 
@@ -83,25 +85,9 @@ export default function App() {
                 I’ve built back ends with Django, FastAPI and Flask. Now I’m putting my time into networking, firewalls and
                 network defence, and studying towards CCNA, Security+ and Fortinet.
               </p>
-              <h3>Next on my lab bench</h3>
-              <ul className="bench">
-                {nextUp.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              <LabMap />
             </div>
-            <dl className="skills">
-              {skills.map(({ group, items }) => (
-                <div key={group}>
-                  <dt>{group}</dt>
-                  <dd>
-                    {items.map((s) => (
-                      <span key={s}>{s}</span>
-                    ))}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <SkillExplorer />
           </div>
         </section>
       </main>
