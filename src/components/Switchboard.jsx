@@ -1,15 +1,27 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowDown, CodeXml, ExternalLink } from 'lucide-react'
+import { ArrowDown, CodeXml, ExternalLink, Volume2, VolumeX } from 'lucide-react'
 import { projects } from '../data/projects.js'
+import { indexOfHash } from '../lib/route.js'
+import { plugClick, unlockSound } from '../lib/sound.js'
 
 const SNAP = 60
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const MUTE_KEY = 'portfolio-muted'
+const savedMute = () => {
+  try {
+    return localStorage.getItem(MUTE_KEY) === '1'
+  } catch {
+    return false
+  }
+}
 
 // The hero: drag the cable (or tap a port) to bring a project up on the phone.
 export default function Switchboard({ shown, onShow }) {
   const [active, setActive] = useState(null)
   const [dragging, setDragging] = useState(false)
   const [hover, setHover] = useState(null)
+  const [muted, setMuted] = useState(savedMute)
+  const first = useRef(shown)
 
   const rig = useRef(null)
   const jack = useRef(null)
@@ -17,8 +29,9 @@ export default function Switchboard({ shown, onShow }) {
   const plug = useRef(null)
   const cable = useRef(null)
   const sheath = useRef(null)
+  const pulse = useRef(null)
   // Physics lives in a ref so dragging never waits for a React render.
-  const sim = useRef({ x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, frame: 0, active: null, touched: false, drag: false })
+  const sim = useRef({ x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, frame: 0, active: null, touched: false, drag: false, click: false, muted })
 
   const centre = (el) => {
     const a = el.getBoundingClientRect()
@@ -42,7 +55,16 @@ export default function Switchboard({ shown, onShow }) {
     const d = `M${start.x} ${start.y} C${start.x} ${start.y + slack} ${end.x} ${end.y - slack} ${end.x} ${end.y}`
     cable.current.setAttribute('d', d)
     sheath.current.setAttribute('d', d)
+    pulse.current.setAttribute('d', d)
     plug.current.style.transform = `translate(${s.x}px, ${s.y}px)`
+  }, [])
+
+  // Clicks once, as the plug reaches the port.
+  const seat = useCallback(() => {
+    const s = sim.current
+    if (!s.click || Math.hypot(s.tx - s.x, s.ty - s.y) > 8) return
+    s.click = false
+    if (!s.muted) plugClick()
   }, [])
 
   const run = useCallback(() => {
@@ -51,6 +73,7 @@ export default function Switchboard({ shown, onShow }) {
     if (reducedMotion() || s.drag) {
       Object.assign(s, { x: s.tx, y: s.ty, vx: 0, vy: 0 })
       draw()
+      if (!s.drag) seat()
       return
     }
     let last = performance.now()
@@ -62,6 +85,7 @@ export default function Switchboard({ shown, onShow }) {
       s.x += s.vx * dt
       s.y += s.vy * dt
       draw()
+      seat()
       if (Math.abs(s.vx) + Math.abs(s.vy) + Math.abs(s.tx - s.x) + Math.abs(s.ty - s.y) > 0.6) {
         s.frame = requestAnimationFrame(step)
       } else {
@@ -70,7 +94,7 @@ export default function Switchboard({ shown, onShow }) {
       }
     }
     s.frame = requestAnimationFrame(step)
-  }, [draw])
+  }, [draw, seat])
 
   const aim = useCallback(
     (index) => {
@@ -103,12 +127,47 @@ export default function Switchboard({ shown, onShow }) {
   // Plug in by itself once, so visitors see what the cable is for.
   useEffect(() => {
     const s = sim.current
-    const timer = setTimeout(() => !s.touched && aim(0), 800)
+    const timer = setTimeout(() => !s.touched && aim(first.current), 800)
     return () => {
       clearTimeout(timer)
       cancelAnimationFrame(s.frame)
     }
   }, [aim])
+
+  // A link such as /#netlab arrives with that project already plugged in.
+  useEffect(() => {
+    const follow = () => {
+      const s = sim.current
+      const index = indexOfHash(window.location.hash, projects)
+      if (index === null || s.active === index) return
+      s.touched = true
+      aim(index)
+      // Phones hide the other projects, so scroll once this one is on the page.
+      document.fonts.ready.then(() =>
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => document.getElementById(projects[index].id).scrollIntoView({ behavior: 'instant' })),
+        ),
+      )
+    }
+    follow()
+    window.addEventListener('hashchange', follow)
+    return () => window.removeEventListener('hashchange', follow)
+  }, [aim])
+
+  const toggleSound = () => {
+    const next = !muted
+    sim.current.muted = next
+    setMuted(next)
+    try {
+      localStorage.setItem(MUTE_KEY, next ? '1' : '0')
+    } catch {
+      // The choice then lasts for this visit only.
+    }
+    if (!next) {
+      unlockSound()
+      plugClick()
+    }
+  }
 
   const nearest = (x, y) => {
     let best = null
@@ -131,6 +190,7 @@ export default function Switchboard({ shown, onShow }) {
 
   const onPointerDown = (e) => {
     e.preventDefault()
+    unlockSound()
     e.currentTarget.setPointerCapture(e.pointerId)
     const s = sim.current
     const p = point(e)
@@ -156,13 +216,20 @@ export default function Switchboard({ shown, onShow }) {
     setDragging(false)
     setHover(null)
     const index = nearest(s.x, s.y)
-    if (index !== null) return aim(index)
+    if (index !== null) {
+      unlockSound()
+      s.click = true
+      return aim(index)
+    }
     // Dropped in mid air: the cable stays where you left it.
     s.active = null
   }
 
   const choose = (index) => {
-    sim.current.touched = true
+    const s = sim.current
+    unlockSound()
+    s.touched = true
+    s.click = s.active !== index
     aim(index)
   }
 
@@ -200,10 +267,14 @@ export default function Switchboard({ shown, onShow }) {
               </button>
             ))}
           </div>
-          <svg className="wire" aria-hidden="true">
+          <svg className={`wire${linked && !dragging ? ' is-live' : ''}`} aria-hidden="true">
             <path ref={sheath} className="sheath" />
             <path ref={cable} className="core" />
+            <path ref={pulse} className="pulse" />
           </svg>
+          <button type="button" className="mute" onClick={toggleSound} aria-pressed={!muted} aria-label="Plug sound">
+            {muted ? <VolumeX size={20} aria-hidden="true" /> : <Volume2 size={20} aria-hidden="true" />}
+          </button>
           <div
             ref={plug}
             className={`plug${dragging ? ' is-dragging' : ''}`}

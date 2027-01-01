@@ -6,6 +6,7 @@ import PermissionToy from './components/toys/PermissionToy.jsx'
 import SubnetToy from './components/toys/SubnetToy.jsx'
 import ScamToy from './components/toys/ScamToy.jsx'
 import { projects } from './data/projects.js'
+import { indexOfHash } from './lib/route.js'
 import { profile, skills, nextUp } from './data/profile.js'
 
 const toys = { breachcheck: HashToy, loancheck: PermissionToy, netlab: SubnetToy, scambuster: ScamToy }
@@ -18,7 +19,7 @@ const links = [
 
 export default function App() {
   // Which project is plugged in. Phones show only that one below the switch.
-  const [shown, setShown] = useState(0)
+  const [shown, setShown] = useState(() => indexOfHash(window.location.hash, projects) ?? 0)
 
   return (
     <>

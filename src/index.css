@@ -70,6 +70,13 @@ nav { position: absolute; z-index: 20; inset: 0 0 auto; display: flex; justify-c
 .sheath { stroke: #8a6400; stroke-width: 12; }
 .core { stroke: var(--cable); stroke-width: 8; }
 
+.pulse { stroke: #fff; stroke-width: 4; stroke-dasharray: 0.1 30; opacity: 0; }
+.wire.is-live .pulse { opacity: 0.95; transition: opacity 0.3s 0.35s; animation: flow 0.9s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -30.1; } }
+
+.mute { position: absolute; top: 5px; right: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgb(255 255 255 / 0.45); background: none; color: #fff; cursor: pointer; }
+.mute:hover { border-color: #fff; }
+
 .plug { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 5; touch-action: none; }
 .plug::before { content: ''; position: absolute; left: -30px; top: -50px; width: 60px; height: 78px; cursor: grab; }
 .plug.is-dragging::before { cursor: grabbing; }
@@ -181,4 +188,5 @@ footer .actions { justify-content: center; margin-top: 10px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .pulse { display: none; }
 }

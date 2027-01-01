@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { subnet } from '../src/lib/net.js'
 import { sha1Hex } from '../src/lib/hash.js'
 import { verdict } from '../src/lib/permissions.js'
+import { indexOfHash } from '../src/lib/route.js'
 
 test('subnet maths for /24 and /26', () => {
   assert.deepEqual([subnet('192.168.10.77', 24).network, subnet('192.168.10.77', 24).hosts], ['192.168.10.0', 254])
@@ -24,4 +25,11 @@ test('permission verdicts', () => {
   assert.equal(verdict(['internet']).tone, 'good')
   assert.equal(verdict(['camera']).tone, 'warn')
   assert.equal(verdict(['camera', 'contacts']).tone, 'bad')
+})
+
+test('a project address picks that project', () => {
+  const items = [{ id: 'breachcheck' }, { id: 'netlab' }]
+  assert.equal(indexOfHash('#netlab', items), 1)
+  assert.equal(indexOfHash('#about', items), null)
+  assert.equal(indexOfHash('', items), null)
 })

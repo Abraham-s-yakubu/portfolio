@@ -9,6 +9,12 @@ The personal site of Abraham S. Yakubu. Drag a network cable into a port to brin
 - [NetLab NG](https://github.com/Abraham-s-yakubu/NetLab-NG): slice a subnet
 - [ScamBuster NG](https://github.com/Abraham-s-yakubu/scambuster-ng): scam or genuine?
 
+## Extras
+
+- `/#breachcheck`, `/#loancheck`, `/#netlab` and `/#scambuster` open with that project plugged in.
+- The plug click is generated in the browser, and visitors can mute it.
+- `public/og.jpg` is the link preview picture. Its address is set in `index.html`.
+
 ## Edit it
 
 - Name, contact links, skills and lab plans: [`src/data/profile.js`](src/data/profile.js). Email and LinkedIn buttons appear once filled in.
