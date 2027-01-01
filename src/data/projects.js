@@ -53,7 +53,7 @@ export const projects = [
     alt: 'NetLab NG on a phone: a list of networking lessons in unit one',
     accent: '#2dd4bf',
     code: repo('NetLab-NG'),
-    live: 'https://netlab-ng.yakubu-s-abraham.workers.dev',
+    live: 'https://netlab-ng.yakubu-s-abraham.workers.dev/',
   },
   {
     id: 'scambuster',
