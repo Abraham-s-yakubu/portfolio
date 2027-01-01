@@ -1,4 +1,5 @@
-import { CodeXml, LayoutGrid, Link2, Mail, UserRound, MessageCircle, ExternalLink } from 'lucide-react'
+import { useState } from 'react'
+import { Cable, CodeXml, LayoutGrid, Link2, Mail, UserRound, MessageCircle, ExternalLink } from 'lucide-react'
 import Switchboard from './components/Switchboard.jsx'
 import HashToy from './components/toys/HashToy.jsx'
 import PermissionToy from './components/toys/PermissionToy.jsx'
@@ -10,12 +11,15 @@ import { profile, skills, nextUp } from './data/profile.js'
 const toys = { breachcheck: HashToy, loancheck: PermissionToy, netlab: SubnetToy, scambuster: ScamToy }
 
 const links = [
-  { href: '#breachcheck', label: 'Projects', icon: LayoutGrid },
+  { href: '#projects', label: 'Projects', icon: LayoutGrid },
   { href: '#about', label: 'About', icon: UserRound },
   { href: '#contact', label: 'Contact', icon: MessageCircle },
 ]
 
 export default function App() {
+  // Which project is plugged in. Phones show only that one below the switch.
+  const [shown, setShown] = useState(0)
+
   return (
     <>
       <nav aria-label="Main">
@@ -32,38 +36,43 @@ export default function App() {
         </div>
       </nav>
 
-      <Switchboard />
+      <Switchboard shown={shown} onShow={setShown} />
 
       <main>
-        {projects.map((p) => {
-          const Toy = toys[p.id]
-          return (
-            <section key={p.id} id={p.id} className={`band band-${p.id}`} aria-labelledby={`${p.id}-title`}>
-              <div className="band-inner">
-                <div className="story">
-                  <h2 id={`${p.id}-title`}>{p.name}</h2>
-                  <p className="lead">{p.about}</p>
-                  <ul>
-                    {p.facts.map((f) => (
-                      <li key={f}>{f}</li>
-                    ))}
-                  </ul>
-                  <div className="actions">
-                    {p.live && (
-                      <a className="btn btn-ink" href={p.live} target="_blank" rel="noreferrer">
-                        <ExternalLink size={18} aria-hidden="true" /> Open {p.name}
+        <div id="projects">
+          {projects.map((p, i) => {
+            const Toy = toys[p.id]
+            return (
+              <section key={p.id} id={p.id} className={`band band-${p.id}${i === shown ? ' is-current' : ''}`} aria-labelledby={`${p.id}-title`}>
+                <div className="band-inner">
+                  <div className="story">
+                    <h2 id={`${p.id}-title`}>{p.name}</h2>
+                    <p className="lead">{p.about}</p>
+                    <ul>
+                      {p.facts.map((f) => (
+                        <li key={f}>{f}</li>
+                      ))}
+                    </ul>
+                    <div className="actions">
+                      {p.live && (
+                        <a className="btn btn-ink" href={p.live} target="_blank" rel="noreferrer">
+                          <ExternalLink size={18} aria-hidden="true" /> Open {p.name}
+                        </a>
+                      )}
+                      <a className="btn btn-outline" href={p.code} target="_blank" rel="noreferrer">
+                        <CodeXml size={18} aria-hidden="true" /> Read the code
                       </a>
-                    )}
-                    <a className="btn btn-outline" href={p.code} target="_blank" rel="noreferrer">
-                      <CodeXml size={18} aria-hidden="true" /> Read the code
-                    </a>
+                    </div>
                   </div>
+                  <Toy />
+                  <a className="btn btn-outline swap" href="#switch">
+                    <Cable size={18} aria-hidden="true" /> Plug in another project
+                  </a>
                 </div>
-                <Toy />
-              </div>
-            </section>
-          )
-        })}
+              </section>
+            )
+          })}
+        </div>
 
         <section className="about" id="about" aria-labelledby="about-title">
           <div className="about-inner">

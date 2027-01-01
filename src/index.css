@@ -103,6 +103,8 @@ nav { position: absolute; z-index: 20; inset: 0 0 auto; display: flex; justify-c
   .band:nth-of-type(even) .story { order: 2; }
 }
 
+.swap { display: none; }
+
 /* Try-it panels */
 .toy { background: #fff; color: var(--ink); border-radius: 22px; padding: clamp(20px, 3.5vw, 34px); display: grid; gap: 14px; justify-items: start; min-width: 0; }
 .toy > * { max-width: 100%; }
@@ -161,6 +163,11 @@ footer .actions { justify-content: center; margin-top: 10px; }
   .intro p { margin-top: 12px; font-size: 1.0625rem; }
   .rig { height: 210px; }
   .readout h2 { font-size: 1.6rem; }
+  .phone { width: min(220px, 60vw); border-radius: 32px; padding: 8px; }
+  .screen { border-radius: 25px; }
+  .hero { padding-bottom: 48px; }
+  .band:not(.is-current) { display: none; }
+  .swap { display: inline-flex; justify-self: center; }
   .band, .about { padding-block: 64px; }
   footer { padding-bottom: calc(132px + env(safe-area-inset-bottom)); }
 }

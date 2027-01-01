@@ -6,9 +6,8 @@ const SNAP = 60
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // The hero: drag the cable (or tap a port) to bring a project up on the phone.
-export default function Switchboard() {
+export default function Switchboard({ shown, onShow }) {
   const [active, setActive] = useState(null)
-  const [shown, setShown] = useState(0)
   const [dragging, setDragging] = useState(false)
   const [hover, setHover] = useState(null)
 
@@ -81,10 +80,10 @@ export default function Switchboard() {
       s.ty = p.y
       s.active = index
       setActive(index)
-      if (index !== null) setShown(index)
+      if (index !== null) onShow(index)
       run()
     },
-    [run],
+    [run, onShow],
   )
 
   useLayoutEffect(() => {
@@ -180,7 +179,7 @@ export default function Switchboard() {
           </p>
         </div>
 
-        <div className="rig" ref={rig}>
+        <div className="rig" id="switch" ref={rig}>
           <div className="jack" ref={jack}>
             <span>You</span>
             <i aria-hidden="true" />
