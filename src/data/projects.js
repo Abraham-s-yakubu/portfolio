@@ -21,7 +21,7 @@ export const projects = [
     alt: 'BreachCheck on a phone: a smiling padlock asks whether your password has leaked',
     accent: '#ffc229',
     code: repo('breachcheck'),
-    live: '',
+    live: 'https://breachcheck.yakubu-s-abraham.workers.dev/',
   },
   {
     id: 'loancheck',
@@ -37,7 +37,7 @@ export const projects = [
     alt: 'LoanCheck on a phone: a lender search with approved, unconfirmed and watchlist counts',
     accent: '#6f8cff',
     code: repo('loancheck'),
-    live: '',
+    live: 'https://loancheck.yakubu-s-abraham.workers.dev/',
   },
   {
     id: 'netlab',
