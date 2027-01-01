@@ -23,7 +23,7 @@ Both live in `src/data/profile.js`. When a lab part is finished, set `built: tru
 
 - Name, contact links, skills and lab plans: [`src/data/profile.js`](src/data/profile.js). Email and LinkedIn buttons appear once filled in.
 - Projects and live links: [`src/data/projects.js`](src/data/projects.js)
-- Screenshots: `src/assets/` (600 × 1200 WebP)
+- Screenshots: `src/assets/` (600 × 1200 WebP), listed under `screens` in `src/data/projects.js`
 
 ## Run it
 

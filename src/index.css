@@ -83,10 +83,19 @@ nav { position: absolute; z-index: 20; inset: 0 0 auto; display: flex; justify-c
 .plug span { position: absolute; left: -14px; top: -40px; width: 28px; height: 30px; border-radius: 6px 6px 3px 3px; background: var(--cable); border: 2px solid #8a6400; pointer-events: none; }
 .plug span::after { content: ''; position: absolute; left: 1px; top: 28px; width: 22px; height: 22px; border-radius: 2px 2px 4px 4px; background: repeating-linear-gradient(90deg, #c9981f 0 2px, #eef2ff 2px 5px); border: 2px solid #c7cdea; }
 
-.phone { grid-area: phone; justify-self: center; width: min(280px, 78vw); padding: 10px; border-radius: 40px; background: var(--ink); box-shadow: 0 0 0 2px #5d70ea, 0 30px 60px -20px rgb(3 8 50 / 0.7); align-self: center; }
+.device { grid-area: phone; justify-self: center; align-self: center; display: grid; gap: 12px; }
+.phone { width: min(280px, 78vw); padding: 10px; border-radius: 40px; background: var(--ink); box-shadow: 0 0 0 2px #5d70ea, 0 30px 60px -20px rgb(3 8 50 / 0.7); }
 .screen { border-radius: 31px; overflow: hidden; aspect-ratio: 1 / 2; background: #000318; }
-.screen img { display: block; width: 100%; height: 100%; object-fit: cover; animation: boot 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); transition: opacity 0.25s; }
-.phone.is-off img { opacity: 0.08; }
+.reel { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; animation: boot 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); transition: opacity 0.25s; }
+.reel::-webkit-scrollbar { display: none; }
+.reel img { flex: 0 0 100%; width: 100%; height: 100%; min-width: 0; object-fit: cover; scroll-snap-align: start; scroll-snap-stop: always; }
+.phone.is-off .reel { opacity: 0.08; overflow: hidden; }
+.screen-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.screen-nav button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgb(255 255 255 / 0.45); background: none; color: #fff; cursor: pointer; }
+.screen-nav button:hover:not(:disabled) { border-color: #fff; }
+.screen-nav button:disabled { opacity: 0.35; cursor: default; }
+.screen-nav p { text-align: center; font-weight: 700; font-size: 0.9375rem; line-height: 1.2; }
+.screen-nav small { display: block; font-size: 0.8125rem; font-weight: 500; color: #dfe4ff; }
 @keyframes boot { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 
 @media (min-width: 900px) {

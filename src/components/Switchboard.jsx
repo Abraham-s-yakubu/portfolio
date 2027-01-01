@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { ArrowDown, CodeXml, ExternalLink, Volume2, VolumeX } from 'lucide-react'
 import { projects } from '../data/projects.js'
 import { indexOfHash } from '../lib/route.js'
+import Phone from './Phone.jsx'
 import { plugClick, unlockSound } from '../lib/sound.js'
 
 const SNAP = 60
@@ -315,11 +316,7 @@ export default function Switchboard({ shown, onShow }) {
           )}
         </div>
 
-        <div className={`phone${linked ? '' : ' is-off'}`} style={{ '--accent': project.accent }}>
-          <div className="screen">
-            <img key={project.id} src={project.shot} alt={linked ? project.alt : ''} width="600" height="1200" />
-          </div>
-        </div>
+        <Phone key={project.id} project={project} linked={linked} />
       </div>
     </header>
   )
